@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next"
+import SettingsBackupRestoreIcon from "@mui/icons-material/SettingsBackupRestore"
 import UsbIcon from "@mui/icons-material/Usb"
 import { useWallet } from "@terra-money/wallet-kit"
 import { STATION } from "config/constants"
@@ -41,6 +42,11 @@ const ConnectWallet = ({ renderButton }: Props) => {
         children: name,
         onClick: () => connect(id),
       })),
+    {
+      icon: <SettingsBackupRestoreIcon />,
+      to: "/auth/recover",
+      children: t("Import from seed phrase"),
+    },
     {
       icon: <UsbIcon />,
       to: "/auth/ledger",
